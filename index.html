@@ -1,0 +1,117 @@
+<!doctype html>
+<html class="" lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link href="favicon.ico" rel="icon" type="image/svg+xml" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>DrunkDeer Driver</title>
+  
+  <!-- ФИКС: Карта импорта для правильной работы скриптов -->
+  <script type="importmap">
+    {
+      "imports": {
+        "vendor.CQzYxF6f.js": "./js/vendor.CQzYxF6f.js"
+      }
+    }
+  </script>
+
+  <!-- МАГИЯ АВТОСОХРАНЕНИЯ НАСТРОЕК -->
+  <script>
+    (function() {
+      // 1. Блокируем полную очистку хранилища
+      const originalClear = localStorage.clear;
+      localStorage.clear = function() {
+        console.log("DrunkDeer: Полный сброс настроек заблокирован!");
+      };
+
+      // 2. Блокируем удаление конкретных ключей (чтобы сайт не стирал настройки по одному)
+      const originalRemoveItem = localStorage.removeItem;
+      localStorage.removeItem = function(key) {
+        if (key !== '__dd_auto_backup') {
+          console.log("DrunkDeer: Удаление ключа " + key + " заблокировано!");
+          return; 
+        }
+        originalRemoveItem.apply(this, arguments);
+      };
+
+      // 3. Делаем "снимок" настроек каждую секунду
+      setInterval(() => {
+        try {
+          let currentData = {};
+          for (let i = 0; i < localStorage.length; i++) {
+            let key = localStorage.key(i);
+            if (key !== '__dd_auto_backup') {
+              currentData[key] = localStorage.getItem(key);
+            }
+          }
+          if (Object.keys(currentData).length > 0) {
+            localStorage.setItem('__dd_auto_backup', JSON.stringify(currentData));
+          }
+        } catch (e) {}
+      }, 1000);
+
+      // 4. Восстанавливаем настройки при загрузке страницы
+      window.addEventListener('load', () => {
+        // Ждем полсекунды, чтобы сайт успел прогрузить интерфейс
+        setTimeout(() => {
+          let backup = localStorage.getItem('__dd_auto_backup');
+          if (backup) {
+            try {
+              let parsed = JSON.parse(backup);
+              let restored = false;
+              for (let key in parsed) {
+                // Если настройки сбросились, возвращаем их
+                if (localStorage.getItem(key) !== parsed[key]) {
+                  localStorage.setItem(key, parsed[key]);
+                  restored = true;
+                }
+              }
+              if (restored) {
+                console.log("DrunkDeer: Настройки успешно восстановлены!");
+              }
+            } catch (e) {
+              console.error("DrunkDeer: Ошибка восстановления", e);
+            }
+          }
+        }, 500); 
+      });
+    })();
+  </script>
+  <!-- КОНЕЦ МАГИИ -->
+
+  <!-- Подключаем стили и скрипты без crossorigin -->
+  <script type="module" src="js/index.QC8Mvgui.js"></script>
+  <link rel="modulepreload" href="js/vendor.CQzYxF6f.js">
+  <link rel="stylesheet" href="css/vendor.CBzZBEuU.css">
+  <link rel="stylesheet" href="css/index.3vSgTTww.css">
+</head>
+
+<body>
+<noscript>
+  <strong>We're sorry but 醉鹿驱动 doesn't work properly without JavaScript enabled.
+    Please enable it to continue.</strong>
+</noscript>
+
+<div id="app"></div>
+
+  <a id="icp" href="https://beian.miit.gov.cn/" style="position: fixed;
+	display: none;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    font-size: 13px;
+    color: rgb(139, 139, 139);
+    margin: 0 auto;
+    text-decoration: underline;" target="_blank"></a>  
+
+<script>
+  window.onload = function() {
+    if (window.location.hostname.indexOf('.cn') !== -1) {
+      document.getElementById('icp').style.display = 'inline-table'
+    }
+  }
+</script>
+</body>
+</html>
