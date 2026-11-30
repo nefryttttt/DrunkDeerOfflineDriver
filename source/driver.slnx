@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="driver/driver.vcxproj" Id="dc4ea312-c517-4f6a-b5c0-205465708e8b" />
+</Solution>
