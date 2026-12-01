@@ -2,6 +2,7 @@
 //
 //  Copyright (c) 2026 Yuji Hirose. All rights reserved.
 //  MIT License
+//
 
 #ifndef CPPHTTPLIB_HTTPLIB_H
 #define CPPHTTPLIB_HTTPLIB_H
